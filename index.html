@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Tartil | Belajar Tajwid dengan Menyenangkan</title>
+  <meta name="description" content="Tartil adalah aplikasi interaktif untuk belajar dan menguji kemampuan tajwid Al-Qur'an. Cocok untuk semua kalangan umat Islam Indonesia.">
+  <link rel="stylesheet" href="css/style.css?v=1.0.1">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body class="loading">
+  <!-- Splash Screen -->
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-content">
+      <img src="assets/full-logo.png" alt="Tartil Logo" class="splash-logo">
+      <div class="loading-bar-container">
+        <div class="loading-bar-progress" id="loadingProgress"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-wrapper">
+
+    <!-- Bismillah Top Bar -->
+    <div class="top-bar">
+      <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <a href="index.html" class="logo-group" id="logoGroup">
+          <img src="assets/full-logo.png" alt="Tartil Logo" class="navbar-logo">
+        </a>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+
+        <h1>Belajar Tajwid</h1>
+        <p>Pelajari hukum bacaan Al-Qur'an dan uji pemahamanmu melalui materi dan kuis yang tersedia.</p>
+
+        <!-- Previous Score Banner -->
+        <div class="score-banner hidden" id="scoreBanner">
+          <div class="score-banner-text">
+            Skor terakhir: <strong id="lastScore">0</strong>
+          </div>
+          <a href="history.html">Riwayat Test</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Cards -->
+    <section class="nav-cards">
+      <div class="container">
+        <div class="nav-cards-grid">
+
+          <a href="select-materi.html" class="nav-card" id="startQuizCard">
+            <div class="nav-card-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+              </svg>
+            </div>
+            <div class="nav-card-content">
+              <h3>Mulai Tes</h3>
+              <p>Pilih materi dan uji pemahaman tajwidmu</p>
+            </div>
+            <span class="nav-card-arrow"></span>
+          </a>
+
+          <a href="explanation.html?id=1" class="nav-card" id="materiCard">
+            <div class="nav-card-icon gold">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+              </svg>
+            </div>
+            <div class="nav-card-content">
+              <h3>Materi Tajwid</h3>
+              <p>Pelajari 15 hukum tajwid lengkap dengan contoh</p>
+            </div>
+            <span class="nav-card-arrow"></span>
+          </a>
+
+          <div class="nav-card" id="aboutCard" role="button" tabindex="0">
+            <div class="nav-card-icon blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+            </div>
+            <div class="nav-card-content">
+              <h3>Tentang Aplikasi</h3>
+              <p>Informasi tentang Tartil dan tujuannya</p>
+            </div>
+            <span class="nav-card-arrow"></span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p>Tartil © 2026</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- About Modal -->
+  <div class="modal-overlay" id="aboutModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Tentang Tartil</h2>
+        <button class="modal-close" id="closeModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>
+          <strong>Tartil</strong> adalah aplikasi belajar tajwid pribadi yang dirancang untuk membantu siapa saja memperdalam pemahaman hukum bacaan Al-Qur'an dengan cara yang sederhana.
+        </p>
+        <p>Aplikasi ini fokus pada:</p>
+        <ul>
+          <li>Pembelajaran materi tajwid yang terstruktur</li>
+          <li>Latihan kuis untuk mengasah kemampuan</li>
+          <li>Antarmuka yang bersih dan fokus pada konten</li>
+          <li>Kemudahan penggunaan untuk belajar mandiri</li>
+        </ul>
+        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(27, 67, 50, 0.08); text-align: center;">
+          <p style="font-size: 0.85rem; margin-bottom: 0.5rem;">Dibuat dengan dedikasi oleh:</p>
+          <a href="https://github.com/DapCodes" target="_blank" class="logo-group" style="justify-content: center;">
+            <span class="logo-text"><u>Siswa RPL</u> <br> <span> SMK Assalaam Bandung</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Splash Screen Logic
+    (function() {
+      const splash = document.getElementById('splashScreen');
+      const progressBar = document.getElementById('loadingProgress');
+      const isFirstVisit = !sessionStorage.getItem('tartilVisited');
+
+      if (!isFirstVisit) {
+        splash.style.display = 'none';
+        document.body.classList.remove('loading');
+      } else {
+        // Simple loading animation
+        let progress = 0;
+        const interval = setInterval(() => {
+          progress += Math.random() * 25;
+          if (progress >= 100) {
+            progress = 100;
+            clearInterval(interval);
+            
+            setTimeout(() => {
+              // Start fade out
+              splash.classList.add('fade-out');
+              
+              // Fade in the app content slightly after
+              setTimeout(() => {
+                document.body.classList.remove('loading');
+                sessionStorage.setItem('tartilVisited', 'true');
+              }, 100);
+
+              // Remove from DOM after transition
+              setTimeout(() => {
+                splash.style.display = 'none';
+              }, 600);
+            }, 500);
+          }
+          progressBar.style.width = progress + '%';
+        }, 200);
+      }
+    })();
+
+    // Check for previous score
+    document.addEventListener('DOMContentLoaded', () => {
+      // Clear active quiz session when returning home
+      sessionStorage.removeItem('tartil_quiz_active');
+
+      const score = localStorage.getItem('tartilScore');
+      if (score !== null) {
+        const banner = document.getElementById('scoreBanner');
+        document.getElementById('lastScore').textContent = score;
+        banner.classList.remove('hidden');
+      }
+
+      // About modal
+      const aboutCard = document.getElementById('aboutCard');
+      const modal = document.getElementById('aboutModal');
+      const closeBtn = document.getElementById('closeModal');
+
+      aboutCard.addEventListener('click', () => {
+        modal.classList.add('active');
+      });
+
+      aboutCard.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          modal.classList.add('active');
+        }
+      });
+
+      closeBtn.addEventListener('click', () => {
+        modal.classList.remove('active');
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.remove('active');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          modal.classList.remove('active');
+        }
+      });
+
+      // Navbar scroll effect
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 10) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

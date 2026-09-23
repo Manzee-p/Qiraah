@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Kuis Tajwid | Tartil</title>
+  <meta name="description" content="Uji kemampuan tajwid Anda dengan 15 soal interaktif seputar hukum bacaan Al-Qur'an.">
+  <link rel="stylesheet" href="css/style.css?v=1.0.1">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+  <div class="quiz-wrapper">
+
+    <!-- Quiz Top Bar -->
+    <div class="quiz-topbar">
+      <div class="container">
+        <a href="index.html" class="back-btn" id="backBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+          </svg>
+          Kembali
+        </a>        <!-- Center: Progress -->
+        <div class="quiz-progress-area">
+          <div class="quiz-progress-info">
+            <span id="questionNum">Soal 1 / 15</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width: 6.67%"></div>
+          </div>
+        </div>
+
+        <!-- Right: Timer -->
+        <div class="quiz-timer" id="quizTimer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+          </svg>
+          <span id="timerDisplay">0:00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Content -->
+    <main class="quiz-content">
+      <div class="container">
+        <div class="quiz-card" id="quizCard">
+          <!-- Type Badge -->
+          <div class="quiz-type-badge" id="typeBadge">
+            Soal Ayat
+          </div>
+
+          <!-- Arabic Display -->
+          <div class="quiz-arabic-display" id="arabicDisplay" dir="rtl">
+            بِسْمِ اللَّهِ
+          </div>
+
+          <!-- Question Text -->
+          <p class="quiz-question-text" id="questionText">
+            Memuat pertanyaan...
+          </p>
+
+          <!-- Options -->
+          <div class="options-list" id="optionsList">
+            <!-- Options injected by JS -->
+          </div>
+
+          <!-- Navigation Buttons -->
+          <div class="quiz-nav-buttons" id="quizNavButtons">
+            <button class="btn btn-ghost" id="prevBtn" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+              Sebelumnya
+            </button>
+            <button class="btn btn-primary" id="nextBtn">
+              Selanjutnya
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+      <span class="toast-icon"></span>
+      <span class="toast-text" id="toastText">Pilih jawaban terlebih dahulu!</span>
+    </div>
+  </div>
+
+  <script src="data/questions.js?v=1.0.1"></script>
+  <script src="js/quiz.js?v=1.0.1"></script>
+</body>
+</html>
