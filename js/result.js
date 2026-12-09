@@ -1,5 +1,5 @@
 /**
- * Tartil — Result Page Logic
+ * Qiraah — Result Page Logic
  * Score display, animated ring, per-question review cards, sharing
  */
 
@@ -8,11 +8,11 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     // ═══ Read data from localStorage ═══
-    const answersRaw = localStorage.getItem('tartil_answers');
-    const questionIdsRaw = localStorage.getItem('tartil_question_ids');
-    const scoreRaw = localStorage.getItem('tartil_score');
-    const timeRaw = localStorage.getItem('tartil_time');
-    const dateStr = localStorage.getItem('tartil_date');
+    const answersRaw = localStorage.getItem('qiraah_answers');
+    const questionIdsRaw = localStorage.getItem('qiraah_question_ids');
+    const scoreRaw = localStorage.getItem('qiraah_score');
+    const timeRaw = localStorage.getItem('qiraah_time');
+    const dateStr = localStorage.getItem('qiraah_date');
 
     // If no data, redirect to home
     if (!answersRaw || scoreRaw === null) {
@@ -24,7 +24,7 @@
     const score = parseInt(scoreRaw, 10);
     const totalSeconds = parseInt(timeRaw || '0', 10);
     const quizQuestionIds = questionIdsRaw ? JSON.parse(questionIdsRaw) : null;
-    
+
     // Determine the set of questions to display based on what was actually in the quiz session
     let sessionQuestions = [];
     if (quizQuestionIds && quizQuestionIds.length > 0) {
@@ -58,7 +58,7 @@
 
     const quizDateEl = document.getElementById('quizDate');
     if (quizDateEl) quizDateEl.textContent = dateStr || '-';
-    
+
     const scoreLabel = document.querySelector('.score-label');
     if (scoreLabel) scoreLabel.textContent = `dari ${total}`;
 
@@ -115,8 +115,8 @@
     const retryBtn = document.getElementById('retryBtn');
     retryBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      
-      const currentChapter = localStorage.getItem('tartil_chapter');
+
+      const currentChapter = localStorage.getItem('qiraah_chapter');
       let retryUrl = 'quiz.html';
       if (currentChapter) {
         retryUrl += `?chapter=${currentChapter}`;
@@ -124,23 +124,23 @@
 
       // Clear quiz results but retain chapter context
       const keysToRemove = [
-        'tartil_answers', 'tartil_score', 'tartil_time', 
-        'tartil_date', 'tartil_answers_progress', 
-        'tartil_question_ids', 'tartil_total'
+        'qiraah_answers', 'qiraah_score', 'qiraah_time',
+        'qiraah_date', 'qiraah_answers_progress',
+        'qiraah_question_ids', 'qiraah_total'
       ];
       keysToRemove.forEach(k => localStorage.removeItem(k));
-      
+
       window.location.href = retryUrl;
     });
 
     // ═══ Share Button ═══
     const shareBtn = document.getElementById('shareBtn');
     shareBtn.addEventListener('click', () => {
-      const shareText = `Aku dapat nilai ${correctCount}/${total} di Tartil! 🌟 Cobain juga untuk asah tajwidmu!`;
+      const shareText = `Aku dapat nilai ${correctCount}/${total} di Qiraah! 🌟 Cobain juga untuk asah tajwidmu!`;
       const shareUrl = window.location.origin + window.location.pathname.replace('result.html', 'index.html');
 
       if (navigator.share) {
-        navigator.share({ title: 'Hasil Kuis Tartil', text: shareText, url: shareUrl }).catch(() => copyToClipboard(shareText + ' ' + shareUrl));
+        navigator.share({ title: 'Hasil Kuis Qiraah', text: shareText, url: shareUrl }).catch(() => copyToClipboard(shareText + ' ' + shareUrl));
       } else {
         copyToClipboard(shareText + ' ' + shareUrl);
       }

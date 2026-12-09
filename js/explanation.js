@@ -1,5 +1,5 @@
 /**
- * Tartil — Explanation Page Logic (Chapter-Based)
+ * Qiraah — Explanation Page Logic (Chapter-Based)
  * Displays tajweed material organized by chapters with CTA to quiz
  */
 
@@ -11,6 +11,9 @@
   const topicNavContainer = document.getElementById('topicNavContainer');
   const explanationContent = document.getElementById('explanationContent');
   const breadcrumb = document.getElementById('breadcrumb');
+  const chapterProgressText = document.getElementById('chapterProgressText');
+  const chapterProgressTrack = document.getElementById('chapterProgressTrack');
+  const chapterProgressFill = document.getElementById('chapterProgressFill');
 
   /**
    * Initialize the page
@@ -77,18 +80,16 @@
 
     // Update breadcrumb
     breadcrumb.textContent = `Bab ${index + 1} dari ${chapters.length}`;
+    if (chapterProgressText) chapterProgressText.textContent = `Bab ${index + 1} dari ${chapters.length}`;
+    if (chapterProgressTrack) chapterProgressTrack.setAttribute('aria-valuenow', index + 1);
+    if (chapterProgressTrack) chapterProgressTrack.setAttribute('aria-valuemax', chapters.length);
+    if (chapterProgressFill) chapterProgressFill.style.width = `${((index + 1) / chapters.length) * 100}%`;
 
     // Update active nav button
     const navBtns = topicNavContainer.querySelectorAll('.exp-nav-btn');
     navBtns.forEach(btn => {
       btn.classList.toggle('active', parseInt(btn.getAttribute('data-index'), 10) === index);
     });
-
-    // Scroll active nav button into view
-    const activeBtn = topicNavContainer.querySelector('.exp-nav-btn.active');
-    if (activeBtn) {
-      activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-    }
 
     // Get questions for this chapter
     const chapterQuestions = questions.filter(q => q.category === chapter.id);
@@ -118,9 +119,9 @@
     if (chapter.examples && chapter.examples.length > 0) {
       const initialLimit = 4;
       const hasMore = chapter.examples.length > initialLimit;
-      
+
       examplesHtml = `
-        <div class="exp-section">
+        <div class="exp-section exp-examples-section">
           <div class="exp-section-label">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
@@ -164,7 +165,7 @@
         <div class="exp-gold-divider"></div>
 
         <!-- Description -->
-        <div class="exp-section">
+        <div class="exp-section exp-intro-section">
           <div class="exp-section-label">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
@@ -175,7 +176,7 @@
         </div>
 
         <!-- Materi Points -->
-        <div class="exp-section">
+        <div class="exp-section exp-rules-section">
           <div class="exp-section-label">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>
@@ -234,18 +235,18 @@
     if (startBtn) {
       startBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        
+
         // Clear any existing active session to ensure a fresh start
         const keysToRemove = [
-          'tartil_active_questions_ids', 'tartil_shuffled_map', 
-          'tartil_current_index', 'tartil_answers_progress', 
-          'tartil_start_time', 'tartil_selected_chapters'
+          'qiraah_active_questions_ids', 'qiraah_shuffled_map',
+          'qiraah_current_index', 'qiraah_answers_progress',
+          'qiraah_start_time', 'qiraah_selected_chapters'
         ];
         keysToRemove.forEach(k => localStorage.removeItem(k));
-        
+
         // Set session flag to allow persistence on refresh within this session
-        sessionStorage.setItem('tartil_quiz_active', 'true');
-        
+        sessionStorage.setItem('qiraah_quiz_active', 'true');
+
         window.location.href = `quiz.html?chapter=${chapter.id}`;
       });
     }

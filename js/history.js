@@ -1,5 +1,5 @@
 /**
- * Tartil — History Page Logic
+ * Qiraah — History Page Logic
  * Display quiz history with filter options (newest, best score)
  */
 
@@ -26,7 +26,7 @@
 
   function getHistory() {
     try {
-      return JSON.parse(localStorage.getItem('tartil_history') || '[]');
+      return JSON.parse(localStorage.getItem('qiraah_history') || '[]');
     } catch (e) {
       return [];
     }
@@ -144,7 +144,7 @@
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
         if (confirm('Hapus semua riwayat test? Tindakan ini tidak bisa dibatalkan.')) {
-          localStorage.removeItem('tartil_history');
+          localStorage.removeItem('qiraah_history');
           renderHistory();
         }
       });

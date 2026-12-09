@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const deselectAllBtn = document.getElementById('deselectAllBtn');
   const startQuizBtn = document.getElementById('startQuizBtn');
   const startQuizCount = startQuizBtn.querySelector('span');
+  const selectedChapterCount = document.getElementById('selectedChapterCount');
 
   // Count questions per chapter
   const chapterQuestionsCount = {};
@@ -71,6 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Calculate selected questions
   function updateStartButton() {
     const selectedBoxes = Array.from(document.querySelectorAll('.chapter-checkbox:checked'));
+    selectedChapterCount.textContent = `${selectedBoxes.length} bab`;
     if (selectedBoxes.length === 0) {
       startQuizCount.textContent = '(0 soal)';
       startQuizBtn.disabled = true;
@@ -78,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     startQuizBtn.disabled = false;
-    
+
     // Total questions from selected chapters
     let totalAvailable = 0;
     selectedBoxes.forEach(cb => {
@@ -96,21 +98,21 @@ document.addEventListener('DOMContentLoaded', () => {
   startQuizBtn.addEventListener('click', () => {
     const selectedChapters = Array.from(document.querySelectorAll('.chapter-checkbox:checked'))
       .map(cb => cb.value);
-    
+
     if (selectedChapters.length > 0) {
       // Save selected chapters to localStorage
-      localStorage.setItem('tartil_selected_chapters', JSON.stringify(selectedChapters));
-      
+      localStorage.setItem('qiraah_selected_chapters', JSON.stringify(selectedChapters));
+
       // Clear any existing active session to ensure a fresh start
-      localStorage.removeItem('tartil_active_questions_ids');
-      localStorage.removeItem('tartil_shuffled_map');
-      localStorage.removeItem('tartil_current_index');
-      localStorage.removeItem('tartil_answers_progress');
-      localStorage.removeItem('tartil_start_time');
-      
+      localStorage.removeItem('qiraah_active_questions_ids');
+      localStorage.removeItem('qiraah_shuffled_map');
+      localStorage.removeItem('qiraah_current_index');
+      localStorage.removeItem('qiraah_answers_progress');
+      localStorage.removeItem('qiraah_start_time');
+
       // Set session flag to allow persistence on refresh within this session
-      sessionStorage.setItem('tartil_quiz_active', 'true');
-      
+      sessionStorage.setItem('qiraah_quiz_active', 'true');
+
       window.location.href = 'quiz.html';
     }
   });

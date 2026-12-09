@@ -1,6 +1,6 @@
-# Tartil - Belajar Tajwid Masa Kini
+# Qiraah - Belajar Tajwid Masa Kini
 
-[Tartil](https://tartil-gamma.vercel.app/) adalah aplikasi web interaktif yang dirancang untuk membantu umat Islam mempelajari dan menguji pemahaman tentang hukum tajwid Al-Qur'an melalui pendekatan yang modern dan mudah digunakan.
+[Qiraah](https://tartil-gamma.vercel.app/) adalah aplikasi web interaktif yang dirancang untuk membantu umat Islam mempelajari dan menguji pemahaman tentang hukum tajwid Al-Qur'an melalui pendekatan yang modern dan mudah digunakan.
 
 ---
 
@@ -62,12 +62,12 @@ Aplikasi ini dibangun menggunakan teknologi web standar tanpa framework berat un
 
 1. **Klon Repositori**
    ```bash
-   git clone https://github.com/username/tartil-app.git
+   git clone https://github.com/username/qiraah-app.git
    ```
 
 2. **Masuk ke Direktori Proyek**
    ```bash
-   cd tartil-app
+   cd qiraah-app
    ```
 
 3. **Jalankan Aplikasi**
@@ -96,4 +96,4 @@ Proyek ini dilisensikan di bawah [MIT License](LICENSE) - lihat file [LICENSE](L
 ---
 
 ## Link Aplikasi
-Akses aplikasi secara langsung di: [https://tartil-gamma.vercel.app/](https://tartil-gamma.vercel.app/)
+Akses aplikasi secara langsung di: [Qiraah](https://tartil-gamma.vercel.app/)

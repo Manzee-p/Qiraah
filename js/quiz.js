@@ -1,5 +1,5 @@
 /**
- * Tartil — Quiz Engine
+ * Qiraah — Quiz Engine
  * Full quiz logic: navigation, timer, answer selection, validation, persistence
  * Supports chapter filtering via URL param & dynamic option randomization
  */
@@ -48,20 +48,20 @@
   // ═══ Initialize ═══
   function init() {
     // Check if we are in an active session (persists through refresh, but cleared when exiting/closing tab)
-    const isSessionActive = sessionStorage.getItem('tartil_quiz_active') === 'true';
-    
+    const isSessionActive = sessionStorage.getItem('qiraah_quiz_active') === 'true';
+
     // Check for existing active session in localStorage
-    const savedActiveQuestions = localStorage.getItem('tartil_active_questions_ids');
-    const savedShuffledMap = localStorage.getItem('tartil_shuffled_map');
-    const savedIndex = localStorage.getItem('tartil_current_index');
-    const savedAnswers = localStorage.getItem('tartil_answers_progress');
-    const savedStartTime = localStorage.getItem('tartil_start_time');
+    const savedActiveQuestions = localStorage.getItem('qiraah_active_questions_ids');
+    const savedShuffledMap = localStorage.getItem('qiraah_shuffled_map');
+    const savedIndex = localStorage.getItem('qiraah_current_index');
+    const savedAnswers = localStorage.getItem('qiraah_answers_progress');
+    const savedStartTime = localStorage.getItem('qiraah_start_time');
 
     if (isSessionActive && savedActiveQuestions && savedShuffledMap) {
       // Restore session
       const qIds = JSON.parse(savedActiveQuestions);
       activeQuestions = qIds.map(id => questions.find(q => q.id === id)).filter(q => q !== undefined);
-      
+
       // If questions weren't found (e.g. data changed), fall back to new session
       if (activeQuestions.length === 0) {
         startNewSession();
@@ -71,8 +71,8 @@
         userAnswers = savedAnswers ? JSON.parse(savedAnswers) : new Array(activeQuestions.length).fill(null);
         isRevealed = userAnswers.map(ans => ans !== null);
         startTime = savedStartTime ? parseInt(savedStartTime, 10) : Date.now();
-        
-        const savedChapterId = localStorage.getItem('tartil_chapter');
+
+        const savedChapterId = localStorage.getItem('qiraah_chapter');
         currentChapter = savedChapterId || null;
       }
     } else {
@@ -99,7 +99,7 @@
     if (backBtn) {
       backBtn.addEventListener('click', handleBackNavigation);
     }
-    
+
     window.addEventListener('beforeunload', handleBeforeUnload);
   }
 
@@ -109,13 +109,13 @@
     if (confirmLeave) {
       // Clear storage
       const keysToRemove = [
-        'tartil_active_questions_ids', 'tartil_shuffled_map', 
-        'tartil_current_index', 'tartil_answers_progress', 
-        'tartil_start_time', 'tartil_selected_chapters'
+        'qiraah_active_questions_ids', 'qiraah_shuffled_map',
+        'qiraah_current_index', 'qiraah_answers_progress',
+        'qiraah_start_time', 'qiraah_selected_chapters'
       ];
       keysToRemove.forEach(k => localStorage.removeItem(k));
-      sessionStorage.removeItem('tartil_quiz_active');
-      
+      sessionStorage.removeItem('qiraah_quiz_active');
+
       window.location.href = 'index.html';
     }
   }
@@ -123,26 +123,26 @@
   function handleBeforeUnload(e) {
     if (!isQuizFinished) {
       e.preventDefault();
-      e.returnValue = ''; 
+      e.returnValue = '';
       return '';
     }
   }
 
   function startNewSession() {
     // Ensure we mark the session as active if it wasn't already
-    sessionStorage.setItem('tartil_quiz_active', 'true');
+    sessionStorage.setItem('qiraah_quiz_active', 'true');
 
     // Create new session
-    localStorage.removeItem('tartil_answers');
-    localStorage.removeItem('tartil_score');
-    localStorage.removeItem('tartil_time');
-    localStorage.removeItem('tartil_date');
-    localStorage.removeItem('tartil_active_questions_ids');
-    localStorage.removeItem('tartil_shuffled_map');
-    localStorage.removeItem('tartil_current_index');
-    localStorage.removeItem('tartil_answers_progress');
+    localStorage.removeItem('qiraah_answers');
+    localStorage.removeItem('qiraah_score');
+    localStorage.removeItem('qiraah_time');
+    localStorage.removeItem('qiraah_date');
+    localStorage.removeItem('qiraah_active_questions_ids');
+    localStorage.removeItem('qiraah_shuffled_map');
+    localStorage.removeItem('qiraah_current_index');
+    localStorage.removeItem('qiraah_answers_progress');
 
-    const savedChapters = localStorage.getItem('tartil_selected_chapters');
+    const savedChapters = localStorage.getItem('qiraah_selected_chapters');
     let selectedChapters = [];
     if (savedChapters) {
       try {
@@ -171,7 +171,7 @@
       const totalQuestionsLimit = 20;
       let activeQuestionsPool = [];
       let addedInRound = 0;
-      
+
       do {
         addedInRound = 0;
         for (let i = 0; i < selectedChapters.length; i++) {
@@ -197,10 +197,10 @@
     startTime = Date.now();
 
     // Save initial session
-    localStorage.setItem('tartil_active_questions_ids', JSON.stringify(activeQuestions.map(q => q.id)));
-    localStorage.setItem('tartil_shuffled_map', JSON.stringify(shuffledOptionsMap));
-    localStorage.setItem('tartil_start_time', startTime.toString());
-    if (currentChapter) localStorage.setItem('tartil_chapter', currentChapter);
+    localStorage.setItem('qiraah_active_questions_ids', JSON.stringify(activeQuestions.map(q => q.id)));
+    localStorage.setItem('qiraah_shuffled_map', JSON.stringify(shuffledOptionsMap));
+    localStorage.setItem('qiraah_start_time', startTime.toString());
+    if (currentChapter) localStorage.setItem('qiraah_chapter', currentChapter);
   }
 
   function createShuffledOptions(q) {
@@ -241,7 +241,7 @@
     const q = activeQuestions[index];
     const shuffledOpts = shuffledOptionsMap[index];
     currentIndex = index;
-    localStorage.setItem('tartil_current_index', currentIndex.toString());
+    localStorage.setItem('qiraah_current_index', currentIndex.toString());
 
     updateProgressBar();
     typeBadge.textContent = q.type === 'ayat' ? 'Soal Ayat' : 'Soal Teori';
@@ -258,7 +258,7 @@
     updateNavButtons();
 
     quizCard.style.animation = 'none';
-    quizCard.offsetHeight; 
+    quizCard.offsetHeight;
     quizCard.style.animation = 'fadeInUp 0.35s ease-out';
   }
 
@@ -299,7 +299,7 @@
   function selectAnswer(optionIndex) {
     if (isRevealed[currentIndex]) return;
     userAnswers[currentIndex] = optionIndex;
-    
+
     // Auto reveal and auto advance
     revealAnswer(currentIndex);
     saveToLocalStorage();
@@ -417,16 +417,16 @@
     const totalSeconds = getTotalSeconds();
     const dateStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 
-    localStorage.setItem('tartil_answers', JSON.stringify(originalAnswers));
-    localStorage.setItem('tartil_question_ids', JSON.stringify(activeQuestions.map(q => q.id)));
-    localStorage.setItem('tartil_score', score.toString());
-    localStorage.setItem('tartil_total', activeQuestions.length.toString());
-    localStorage.setItem('tartil_time', totalSeconds.toString());
-    localStorage.setItem('tartil_date', dateStr);
-    localStorage.setItem('tartilScore', score.toString());
+    localStorage.setItem('qiraah_answers', JSON.stringify(originalAnswers));
+    localStorage.setItem('qiraah_question_ids', JSON.stringify(activeQuestions.map(q => q.id)));
+    localStorage.setItem('qiraah_score', score.toString());
+    localStorage.setItem('qiraah_total', activeQuestions.length.toString());
+    localStorage.setItem('qiraah_time', totalSeconds.toString());
+    localStorage.setItem('qiraah_date', dateStr);
+    localStorage.setItem('qiraahScore', score.toString());
 
     // Save to quiz history
-    const selectedChaptersRaw = localStorage.getItem('tartil_selected_chapters');
+    const selectedChaptersRaw = localStorage.getItem('qiraah_selected_chapters');
     let chapterNames = 'Semua Bab';
     if (currentChapter) {
       const ch = chapters.find(c => c.id === currentChapter);
@@ -451,15 +451,15 @@
       chapters: chapterNames,
       percentage: Math.round((score / activeQuestions.length) * 100)
     };
-    const historyArr = JSON.parse(localStorage.getItem('tartil_history') || '[]');
+    const historyArr = JSON.parse(localStorage.getItem('qiraah_history') || '[]');
     historyArr.push(historyEntry);
-    localStorage.setItem('tartil_history', JSON.stringify(historyArr));
+    localStorage.setItem('qiraah_history', JSON.stringify(historyArr));
 
     // Clean up session persistence
     const keysToRemove = [
-      'tartil_active_questions_ids', 'tartil_shuffled_map', 
-      'tartil_current_index', 'tartil_answers_progress', 
-      'tartil_start_time', 'tartil_selected_chapters'
+      'qiraah_active_questions_ids', 'qiraah_shuffled_map',
+      'qiraah_current_index', 'qiraah_answers_progress',
+      'qiraah_start_time', 'qiraah_selected_chapters'
     ];
     keysToRemove.forEach(k => localStorage.removeItem(k));
 
@@ -467,7 +467,7 @@
   }
 
   function saveToLocalStorage() {
-    localStorage.setItem('tartil_answers_progress', JSON.stringify(userAnswers));
+    localStorage.setItem('qiraah_answers_progress', JSON.stringify(userAnswers));
   }
 
   document.addEventListener('DOMContentLoaded', init);

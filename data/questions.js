@@ -1,5 +1,5 @@
 /**
- * Tartil — Bangat Soal & Materi Tajwid
+ * Qiraah — Bank Soal & Materi Tajwid
  * VERSI LENGKAP — Semua subtopik memiliki 1–3 soal dengan kasus berbeda
  *
  * structure:
